@@ -9,6 +9,8 @@ class BleManager {
     private var _retryAt as Number;
     private var _reading as GlucoseReading?;
     private var _lastOffset as Number?;
+    private var _enabled as Boolean;
+    private var _device as BluetoothLowEnergy.Device?;
     // Standard Bluetooth SIG Continuous Glucose Monitoring Service and Measurement.
     private var _serviceUuid as BluetoothLowEnergy.Uuid;
     private var _charUuid as BluetoothLowEnergy.Uuid;
@@ -16,6 +18,8 @@ class BleManager {
     function initialize() {
         _reading = null;
         _lastOffset = null;
+        _enabled = false;
+        _device = null;
         _serviceUuid = BluetoothLowEnergy.longToUuid(0x0000181F00001000l, 0x800000805F9B34FBl);
         _charUuid = BluetoothLowEnergy.longToUuid(0x00002AA700001000l, 0x800000805F9B34FBl);
         _delegate = new CgmBleDelegate();
@@ -34,11 +38,14 @@ class BleManager {
     }
 
     function start() as Void {
+        _enabled = true;
         var now = Time.now().value();
         if (now < _retryAt) {
             return;
         }
-        if (_state == GlucoseState.LIGADO || _state == GlucoseState.A_LIGAR) {
+        if (_state == GlucoseState.LIGADO || _state == GlucoseState.A_LIGAR
+                || _state == GlucoseState.A_AGUARDAR_LEITURA
+                || _state == GlucoseState.A_PROCURAR_SENSOR) {
             return;
         }
         _state = GlucoseState.A_PROCURAR_SENSOR;
@@ -49,7 +56,18 @@ class BleManager {
     }
 
     function stop() as Void {
+        if (!_enabled) {
+            return;
+        }
+        _enabled = false;
         BluetoothLowEnergy.setScanState(BluetoothLowEnergy.SCAN_STATE_OFF);
+        var device = _device;
+        _device = null;
+        if (device != null) {
+            BluetoothLowEnergy.unpairDevice(device);
+        }
+        _reading = null;
+        _lastOffset = null;
         _retryAt = Time.now().value();
         _state = GlucoseState.DESLIGADO;
         _startedAt = null;
@@ -60,28 +78,49 @@ class BleManager {
     }
 
     function onScanResult(result as BluetoothLowEnergy.ScanResult) as Void {
+        if (!_enabled || _state != GlucoseState.A_PROCURAR_SENSOR) {
+            return;
+        }
         var name = result.getDeviceName();
         if (name != null && name.find("CGMTEST") == 0) {
             BluetoothLowEnergy.setScanState(BluetoothLowEnergy.SCAN_STATE_OFF);
             _state = GlucoseState.A_LIGAR;
-            BluetoothLowEnergy.pairDevice(result);
+            _device = BluetoothLowEnergy.pairDevice(result);
+            if (_device == null) {
+                _state = GlucoseState.ERRO;
+                _retryAt = Time.now().value() + 10;
+            }
         }
     }
 
     function onScanStateChange(scanState as BluetoothLowEnergy.ScanState, status as BluetoothLowEnergy.Status) as Void {
+        if (!_enabled) {
+            return;
+        }
+        if (status != BluetoothLowEnergy.STATUS_SUCCESS) {
+            _state = GlucoseState.ERRO;
+            _retryAt = Time.now().value() + 10;
+            return;
+        }
         if (scanState == BluetoothLowEnergy.SCAN_STATE_OFF) {
             var now = Time.now().value();
             if (_state == GlucoseState.A_PROCURAR_SENSOR) {
+                _state = GlucoseState.DESLIGADO;
                 _retryAt = now + 5;
             }
         }
     }
 
     function onConnectedStateChanged(device as BluetoothLowEnergy.Device, state as BluetoothLowEnergy.ConnectionState) as Void {
+        if (!_enabled) {
+            return;
+        }
         if (state == BluetoothLowEnergy.CONNECTION_STATE_CONNECTED) {
+            _device = device;
             _state = GlucoseState.A_AGUARDAR_LEITURA;
             subscribe(device);
         } else {
+            _device = null;
             _state = GlucoseState.DESLIGADO;
             _retryAt = Time.now().value() + 10;
         }
@@ -105,6 +144,8 @@ class BleManager {
         var cccd = characteristic.getDescriptor(BluetoothLowEnergy.cccdUuid());
         if (cccd != null) {
             cccd.requestWrite([0x01, 0x00]b);
+        } else {
+            _state = GlucoseState.ERRO;
         }
     }
 
@@ -182,6 +223,9 @@ class BleManager {
     }
 
     function onCharacteristicChanged(characteristic as BluetoothLowEnergy.Characteristic, value as ByteArray) as Void {
+        if (!_enabled) {
+            return;
+        }
         var parsed = parsePacket(value, Time.now().value());
         if (parsed != null) {
             _reading = parsed;

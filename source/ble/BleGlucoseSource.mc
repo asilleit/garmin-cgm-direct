@@ -1,7 +1,6 @@
 import Toybox.Lang;
 
-// Placeholder for an explicitly identified and authorized BLE protocol.
-// It does not declare UUIDs, parse packets, or claim CGM connectivity.
+// Standard CGM profile for test peripherals only; not a Libre adapter.
 class BleGlucoseSource {
     private var _state as Number;
     private var _capabilities as SourceCapabilities;

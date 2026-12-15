@@ -23,3 +23,7 @@
 | TC-19 | Periférico `CGMTEST*` | Ligação e reconexão no relógio físico | Hardware pendente |
 | TC-20 | Periférico sem dados | Estado `LIGADO` mas sem leitura nunca vira 0 | Implementar periférico pendente |
 | TC-21 | Libre 3 real | Sem API pública oficial/autorização demonstrada | Bloqueado |
+| TC-22 | `compute()` repetido enquanto aguarda primeira notificação | Não reinicia scan nem emparelha novamente | Compilação verificada; hardware pendente |
+| TC-23 | Desativar fonte BLE de teste | Para scan, desemparelha dispositivo e apaga leitura em memória | Hardware pendente |
+| TC-24 | Scan termina sem sensor | Permite nova tentativa após 5 segundos | Hardware pendente |
+| TC-25 | Libre 3 Plus direto na nossa app | Requer adaptador específico; perfil SIG não basta | Bloqueado por implementação/documentação e hardware |

@@ -23,6 +23,11 @@
 - Compilação verificada no Connect IQ SDK.
 
 ## Unreleased
+- Verified the author's claim of direct Libre 3 Plus support in Libre 3 Kerfstok;
+  documented missing direct-edition source and unconfirmed fenix6xpro compatibility.
+- BLE test lifecycle: avoid restarting scans while connected/waiting, retry ended
+  scans, and disconnect/clear readings when test mode is disabled.
+- These changes do not add Libre 3 Plus support and have not been uploaded to Garmin.
 - BLE test pipeline: own test GATT profile, CCCD notifications, packet parser (uint16 mg/dL, trend, age). Compiles; not validated on hardware.
 - Standard Bluetooth CGM profile (0x181F/0x2AA7) with SFLOAT parser replaces custom test packet; docs/real-ble-test.md for nRF Connect tests.
 - 0.3.0: shows activity elapsed time (@mm:ss) when each BLE reading was received; BLE source no longer labelled DEMO.
