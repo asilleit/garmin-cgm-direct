@@ -116,7 +116,7 @@ class CgmDataField extends WatchUi.DataField {
 
         var compact = height < 70;
         dc.setColor(stateColor, Graphics.COLOR_BLACK);
-        dc.drawText(width / 2, 2, compact ? Graphics.FONT_XTINY : Graphics.FONT_TINY,
+        dc.drawText(width / 2, compact ? 2 : height / 8, Graphics.FONT_XTINY,
             stateText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
@@ -125,7 +125,7 @@ class CgmDataField extends WatchUi.DataField {
             valueText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_BLACK);
-        dc.drawText(width / 2, height - (compact ? 17 : 24),
+        dc.drawText(width / 2, height - (compact ? 17 : height / 7),
             Graphics.FONT_XTINY,
             trendText + "  " + ageText,
             Graphics.TEXT_JUSTIFY_CENTER);
