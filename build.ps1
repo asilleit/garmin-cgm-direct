@@ -37,6 +37,12 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "Compiler failed with exit code $LASTEXITCODE."
     }
+
+    $package = Join-Path $outputDirectory 'Garmin-CGM-Direct-fenix6xpro.iq'
+    & $compiler -d fenix6xpro -e -r -f monkey.jungle -o $package -y $privateKey -w
+    if ($LASTEXITCODE -ne 0) {
+        throw "Application package export failed with exit code $LASTEXITCODE."
+    }
 }
 finally {
     Pop-Location

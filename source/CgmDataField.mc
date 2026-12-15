@@ -1,5 +1,6 @@
 import Toybox.Activity;
 import Toybox.Application.Storage;
+import Toybox.FitContributor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Time;
@@ -8,15 +9,32 @@ import Toybox.WatchUi;
 class CgmDataField extends WatchUi.DataField {
     private var _mock as MockGlucoseSource;
     private var _reading as GlucoseReading?;
+    private var _fitField as FitContributor.Field?;
+    private var _history as GlucoseHistory;
 
     function initialize() {
         DataField.initialize();
         _mock = new MockGlucoseSource();
         _reading = null;
+        _history = new GlucoseHistory(24);
+        _fitField = null;
     }
 
     function compute(info as Info) as Void {
         _reading = _mock.getReading();
+        if (_reading != null) {
+            _history.add(_reading);
+        }
+        recordFitReading();
+    }
+
+    function onShow() as Void {
+        // The BLE source is connected by a future authorized adapter.
+        // The demo source remains the only source in this build.
+    }
+
+    function onHide() as Void {
+        // A real source must stop scans and release BLE resources here.
     }
 
     function onUpdate(dc as Dc) as Void {
@@ -115,5 +133,25 @@ class CgmDataField extends WatchUi.DataField {
         }
         var hours = (minutes / 60).toNumber();
         return hours.toString() + " h";
+    }
+
+    private function recordFitReading() as Void {
+        var enabled = Storage.getValue("record_fit") as Boolean?;
+        if (enabled == null || !enabled) {
+            return;
+        }
+        var reading = _reading;
+        if (reading == null || !reading.isValid || !"ble".equals(reading.source)) {
+            return;
+        }
+        if (_fitField == null) {
+            _fitField = createField(
+                "glucose_mgdl",
+                1001,
+                FitContributor.DATA_TYPE_FLOAT,
+                {:mesgType => FitContributor.MESG_TYPE_RECORD, :units => "mg/dL"}
+            );
+        }
+        _fitField.setData(reading.valueMgdl);
     }
 }

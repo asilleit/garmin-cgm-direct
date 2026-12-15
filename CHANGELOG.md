@@ -1,5 +1,13 @@
 # Changelog
 
+## Next
+
+- Adicionados estados `A PROCURAR SENSOR` e `A AGUARDAR LEITURA`.
+- Adicionadas capacidades declarativas da fonte de dados.
+- Adicionado histórico circular limitado a 24 leituras fiáveis.
+- Preparada gravação FIT opt-in; desativada até existir uma fonte BLE real.
+- Build preparado para gerar `.prg` e `.iq` para `fenix6xpro`.
+
 ## 0.1.0 — 15/12/2026
 
 - Criação do projeto independente de tipo Data Field para `fenix6xpro`.

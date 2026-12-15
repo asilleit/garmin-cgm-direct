@@ -17,7 +17,10 @@ Pré-requisitos: SDK Garmin Connect IQ, Java 17 e chave de desenvolvimento.
 build.cmd
 ```
 
-O artefacto é escrito em `bin\Garmin-CGM-Direct-fenix6xpro.prg`.
+O build gera:
+
+- `bin\Garmin-CGM-Direct-fenix6xpro.prg`
+- `bin\Garmin-CGM-Direct-fenix6xpro.iq`
 
 No PowerShell:
 
@@ -49,4 +52,6 @@ inválidas são identificadas e nunca são convertidas em glicose atual.
 - Plano de hardware: [docs/hardware-test-plan.md](docs/hardware-test-plan.md)
 - Privacidade: [docs/privacy-and-safety.md](docs/privacy-and-safety.md)
 - Publicação: [docs/publishing.md](docs/publishing.md)
+- Texto da loja: [docs/store-listing.md](docs/store-listing.md)
+- Política de privacidade: [docs/privacy-policy.md](docs/privacy-policy.md)
 - Testes: [tests/test-cases.md](tests/test-cases.md)

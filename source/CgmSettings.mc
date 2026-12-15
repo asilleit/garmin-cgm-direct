@@ -30,6 +30,7 @@ class CgmSettingsDelegate extends WatchUi.BehaviorDelegate {
         var useMmol = (mmol != null && mmol);
         var unitLabel = useMmol ? "Unidade: mmol/L" : "Unidade: mg/dL";
         menu.addItem(unitLabel, :unit_mmol);
+        menu.addItem("Gravar no FIT: desligado", :record_fit_disabled);
         WatchUi.pushView(menu, new CgmSettingsMenuDelegate(), WatchUi.SLIDE_IMMEDIATE);
         return true;
     }
@@ -45,6 +46,9 @@ class CgmSettingsMenuDelegate extends WatchUi.MenuInputDelegate {
             var current = Storage.getValue("unit_mmol") as Boolean?;
             var useMmol = (current != null && current);
             Storage.setValue("unit_mmol", !useMmol);
+        } else if (item == :record_fit_disabled) {
+            // Intentionally no-op: FIT recording requires a validated real BLE
+            // adapter and explicit privacy/regulatory acceptance.
         }
     }
 }

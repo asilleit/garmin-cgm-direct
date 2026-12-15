@@ -13,6 +13,13 @@
 | Dexcom G7 | Não demonstrado | Documentação oficial e autorização |
 | Outro periférico de teste | Planeado | GATT próprio com dados fictícios |
 
+## Critério de recomendação
+
+Só um CGM com documentação autorizada, ligação sem telemóvel após configuração
+e teste físico no `fenix6xpro` deve avançar para implementação comercial.
+O periférico BLE próprio valida o pipeline técnico, mas não valida autorização,
+protocolo ou mecanismo de um sensor médico real.
+
 ## Consulta pontual
 
 A entrada ou retoma do campo poderá solicitar ligação/reconexão BLE. Não é
