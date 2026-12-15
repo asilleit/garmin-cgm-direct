@@ -8,14 +8,16 @@ class BleManager {
     private var _startedAt as Number?;
     private var _retryAt as Number;
     private var _reading as GlucoseReading?;
-    // Own non-medical test UUIDs for a self-built test peripheral.
+    private var _lastOffset as Number?;
+    // Standard Bluetooth SIG Continuous Glucose Monitoring Service and Measurement.
     private var _serviceUuid as BluetoothLowEnergy.Uuid;
     private var _charUuid as BluetoothLowEnergy.Uuid;
 
     function initialize() {
         _reading = null;
-        _serviceUuid = BluetoothLowEnergy.stringToUuid("7a1c0001-5e4d-4b1a-9c3e-2f6d8b0a1c00");
-        _charUuid = BluetoothLowEnergy.stringToUuid("7a1c0002-5e4d-4b1a-9c3e-2f6d8b0a1c00");
+        _lastOffset = null;
+        _serviceUuid = BluetoothLowEnergy.longToUuid(0x0000181F00001000l, 0x800000805F9B34FBl);
+        _charUuid = BluetoothLowEnergy.longToUuid(0x00002AA700001000l, 0x800000805F9B34FBl);
         _delegate = new CgmBleDelegate();
         _delegate.setManager(self);
         BluetoothLowEnergy.setDelegate(_delegate);
@@ -106,20 +108,77 @@ class BleManager {
         }
     }
 
-    // Test packet: uint16 LE mg/dL, uint8 trend (0..4), uint16 LE age in seconds.
-    static function parsePacket(value as ByteArray, now as Number) as GlucoseReading? {
-        if (value.size() < 5) {
+    // IEEE-11073 16-bit SFLOAT (12-bit signed mantissa, 4-bit signed exponent).
+    // Returns null for NaN, NRes, +/-INFINITY and reserved values.
+    static function sfloat(low as Number, high as Number) as Float? {
+        var raw = low | (high << 8);
+        var mantissa = raw & 0x0FFF;
+        var exponent = (raw >> 12) & 0x0F;
+        if (mantissa >= 0x07FE && mantissa <= 0x0802) {
             return null;
         }
-        var mgdl = value[0] | (value[1] << 8);
-        var trendCode = value[2];
-        var age = value[3] | (value[4] << 8);
-        var trends = ["falling_fast", "falling", "stable", "rising", "rising_fast"];
-        if (trendCode > 4) {
-            return null;
+        if (mantissa >= 0x0800) {
+            mantissa -= 0x1000;
         }
-        var reading = new GlucoseReading(mgdl.toFloat(), trends[trendCode], now - age, now, "ble-test");
-        return reading.validate(now) ? reading : null;
+        if (exponent >= 0x08) {
+            exponent -= 0x10;
+        }
+        var result = mantissa.toFloat();
+        while (exponent > 0) {
+            result *= 10.0f;
+            exponent--;
+        }
+        while (exponent < 0) {
+            result /= 10.0f;
+            exponent++;
+        }
+        return result;
+    }
+
+    static function trendFromRate(rate as Float) as String {
+        if (rate >= 2.0f) { return "rising_fast"; }
+        if (rate >= 1.0f) { return "rising"; }
+        if (rate > -1.0f) { return "stable"; }
+        if (rate > -2.0f) { return "falling"; }
+        return "falling_fast";
+    }
+
+    // Bluetooth CGM Measurement (0x2AA7): [size, flags, glucose SFLOAT mg/dL,
+    // time offset uint16 min, optional annunciation octets, trend SFLOAT, quality SFLOAT].
+    // Returns the newest valid record of the notification or null.
+    function parsePacket(value as ByteArray, now as Number) as GlucoseReading? {
+        var best = null;
+        var pos = 0;
+        while (pos + 6 <= value.size()) {
+            var size = value[pos];
+            if (size < 6 || pos + size > value.size()) {
+                break;
+            }
+            var flags = value[pos + 1];
+            var glucose = sfloat(value[pos + 2], value[pos + 3]);
+            var offset = value[pos + 4] | (value[pos + 5] << 8);
+            var idx = pos + 6;
+            var trend = "unknown";
+            if ((flags & 0x01) != 0 && idx + 2 <= pos + size) {
+                var rate = sfloat(value[idx], value[idx + 1]);
+                if (rate != null) {
+                    trend = trendFromRate(rate);
+                }
+            }
+            if (glucose != null) {
+                if (_lastOffset != null && _lastOffset == offset && _reading != null) {
+                    best = _reading;
+                } else {
+                    var candidate = new GlucoseReading(glucose, trend, now, now, "ble-cgm");
+                    if (candidate.validate(now)) {
+                        best = candidate;
+                        _lastOffset = offset;
+                    }
+                }
+            }
+            pos += size;
+        }
+        return best;
     }
 
     function onCharacteristicChanged(characteristic as BluetoothLowEnergy.Characteristic, value as ByteArray) as Void {

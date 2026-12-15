@@ -15,6 +15,12 @@
 
 ## Estado Libre 3
 
+(Atualização 2026-12-15) A Abbott não publica API pública nem portal de programadores.
+O acesso a dados Libre faz-se por acordo direto com a Abbott, parceiros nomeados
+(ex.: integrações AID autorizadas) ou LibreView/aggregators. Via autorizada: contactar a
+Abbott e pedir documentação/licença para ligação BLE direta. Entretanto o teste real usa
+o perfil padrão CGM 0x181F (ver `real-ble-test.md`).
+
 O FreeStyle Libre 3 não possui atualmente uma API BLE pública oficial para
 terceiros documentada pelo fabricante neste âmbito. A edição direta comunitária
 do Kerfstok prova que existe um caso independente, mas não fornece autorização,

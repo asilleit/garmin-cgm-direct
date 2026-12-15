@@ -24,3 +24,4 @@
 
 ## Unreleased
 - BLE test pipeline: own test GATT profile, CCCD notifications, packet parser (uint16 mg/dL, trend, age). Compiles; not validated on hardware.
+- Standard Bluetooth CGM profile (0x181F/0x2AA7) with SFLOAT parser replaces custom test packet; docs/real-ble-test.md for nRF Connect tests.
