@@ -25,7 +25,7 @@ para validação física.
   pelo relógio permite dispensar o telemóvel durante a utilização.
 - A [edição direta na loja](https://apps.garmin.com/apps/44d1b2ed-bb3d-4b14-a6cf-e52544207f6c)
   é uma Watch App, não um Data Field. A compatibilidade dessa edição com
-  `fenix6xpro` não foi confirmada.
+  `fenix6xpro` foi confirmada na lista de dispositivos da loja em 15/12/2026.
 - A [página de código do autor](https://www.juggluco.nl/Kerfstok/Kerfstok-source.html)
   permite modificar o código e aponta para
   [j-kaltes/Kerfstok](https://github.com/j-kaltes/Kerfstok).
@@ -38,10 +38,35 @@ para validação física.
   suficiente para implementar o adaptador Libre 3 Plus. O perfil SIG `0x181F`
   existente na nossa app é de teste e **não prova compatibilidade com Libre**.
 
-Próximo requisito concreto: obter do autor o código/documentação da edição direta,
-as condições de reutilização/distribuição e a confirmação de suporte ao
-`fenix6xpro`; em alternativa obter documentação da Abbott. Não foram enviados
+Próximo requisito concreto: obter do autor o código/documentação da edição direta
+e as condições de reutilização/distribuição; em alternativa obter documentação da Abbott. Não foram enviados
 contactos nem pedidos em nome do utilizador.
+
+### Alternativa existente confirmada na loja
+
+Em 15/12/2026 foi consultada a descrição completa e o separador
+**Compatible Devices** da edição direta na Connect IQ Store:
+
+- A lista inclui explicitamente fēnix 6X Pro, 6X Sapphire e 6X Pro Solar.
+- A secção **Getting started** menciona Libre 3 e Libre 3 PLUS.
+- É necessária configuração inicial com Juggluco: receber primeiro leituras do
+  sensor no telemóvel, estabelecer comunicação com Libre 3 Kerfstok no relógio
+  e selecionar **watch** em **Direct sensor connection (Libre3)**.
+- Depois de autenticada a ligação, a app anuncia receção direta sensor -> relógio,
+  sem levar o telemóvel durante a atividade.
+- A Watch App dispõe de gravação de atividades própria. Não é um campo de dados
+  instalado numa atividade nativa Garmin.
+- A app declara armazenamento de cerca de 12 horas de leituras por minuto no
+  relógio e sincronização posterior com Juggluco; não lê o histórico do sensor.
+- Uma mudança de recetor pode afetar a receção na app oficial e os alarmes.
+  Antes de testar, seguir as instruções do autor e manter a monitorização
+  recomendada pelo fabricante/profissional de saúde.
+
+Isto confirma uma alternativa de terceiros para testar, não aprovação da Abbott,
+validação física por este projeto ou disponibilidade do código direto para a
+nossa app. Não foi instalado software nem alterada a configuração de sensores.
+As instruções completas estão na
+[página oficial da loja](https://apps.garmin.com/apps/44d1b2ed-bb3d-4b14-a6cf-e52544207f6c).
 
 ### Utilização pretendida
 

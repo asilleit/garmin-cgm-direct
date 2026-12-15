@@ -23,6 +23,9 @@
 - Compilação verificada no Connect IQ SDK.
 
 ## Unreleased
+- Confirmed Libre 3 Kerfstok lists fenix6xpro and documents Libre 3 Plus
+  direct connection after initial Juggluco setup; this is a third-party
+  alternative, not a new sensor adapter in our app.
 - 0.3.1: declare 13 fenix 6/7 products supported by Garmin's BLE API;
   export the release package for all declared devices instead of a single target.
 - Physical layout and BLE validation remain pending on the additional devices.
