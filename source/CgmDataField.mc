@@ -11,6 +11,8 @@ class CgmDataField extends WatchUi.DataField {
     private var _reading as GlucoseReading?;
     private var _fitField as FitContributor.Field?;
     private var _history as GlucoseHistory;
+    private var _ble as BleGlucoseSource;
+    private var _bleState as Number;
 
     function initialize() {
         DataField.initialize();
@@ -18,10 +20,21 @@ class CgmDataField extends WatchUi.DataField {
         _reading = null;
         _history = new GlucoseHistory(24);
         _fitField = null;
+        _ble = new BleGlucoseSource();
+        _bleState = GlucoseState.DESLIGADO;
     }
 
     function compute(info as Info) as Void {
-        _reading = _mock.getReading();
+        var bleTest = Storage.getValue("ble_test_enabled") as Boolean?;
+        if (bleTest != null && bleTest) {
+            _ble.start();
+            _bleState = _ble.getState();
+            _reading = _ble.getReading();
+        } else {
+            _ble.stop();
+            _bleState = GlucoseState.DESLIGADO;
+            _reading = _mock.getReading();
+        }
         if (_reading != null) {
             _history.add(_reading);
         }
@@ -89,8 +102,16 @@ class CgmDataField extends WatchUi.DataField {
             valueText = "--";
             ageText = "SEM LEITURA";
             trendText = "--";
-            stateText = "SEM DADOS";
-            stateColor = Graphics.COLOR_LT_GRAY;
+            var bleTest = Storage.getValue("ble_test_enabled") as Boolean?;
+            if (bleTest != null && bleTest) {
+                stateText = GlucoseState.label(_bleState);
+                stateColor = _bleState == GlucoseState.LIGADO
+                    ? Graphics.COLOR_YELLOW
+                    : Graphics.COLOR_LT_GRAY;
+            } else {
+                stateText = "SEM DADOS";
+                stateColor = Graphics.COLOR_LT_GRAY;
+            }
         }
 
         var compact = height < 70;

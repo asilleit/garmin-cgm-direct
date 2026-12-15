@@ -13,6 +13,15 @@
 | Dexcom G7 | Não demonstrado | Documentação oficial e autorização |
 | Outro periférico de teste | Planeado | GATT próprio com dados fictícios |
 
+## Estado Libre 3
+
+O FreeStyle Libre 3 não possui atualmente uma API BLE pública oficial para
+terceiros documentada pelo fabricante neste âmbito. A edição direta comunitária
+do Kerfstok prova que existe um caso independente, mas não fornece autorização,
+licença ou garantia automática de uso no `fenix6xpro`. Implementações públicas
+de terceiros dependem de reversão de protocolo e autenticação sensível; não serão
+copiadas para este repositório sem autorização e especificação formal.
+
 ## Critério de recomendação
 
 Só um CGM com documentação autorizada, ligação sem telemóvel após configuração

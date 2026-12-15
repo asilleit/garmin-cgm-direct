@@ -31,6 +31,9 @@ class CgmSettingsDelegate extends WatchUi.BehaviorDelegate {
         var unitLabel = useMmol ? "Unidade: mmol/L" : "Unidade: mg/dL";
         menu.addItem(unitLabel, :unit_mmol);
         menu.addItem("Gravar no FIT: desligado", :record_fit_disabled);
+        var bleTest = Storage.getValue("ble_test_enabled") as Boolean?;
+        var bleEnabled = (bleTest != null && bleTest);
+        menu.addItem(bleEnabled ? "BLE teste: ligado" : "BLE teste: desligado", :ble_test_enabled);
         WatchUi.pushView(menu, new CgmSettingsMenuDelegate(), WatchUi.SLIDE_IMMEDIATE);
         return true;
     }
@@ -49,6 +52,10 @@ class CgmSettingsMenuDelegate extends WatchUi.MenuInputDelegate {
         } else if (item == :record_fit_disabled) {
             // Intentionally no-op: FIT recording requires a validated real BLE
             // adapter and explicit privacy/regulatory acceptance.
+        } else if (item == :ble_test_enabled) {
+            var current = Storage.getValue("ble_test_enabled") as Boolean?;
+            var enabled = (current != null && current);
+            Storage.setValue("ble_test_enabled", !enabled);
         }
     }
 }

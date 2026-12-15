@@ -2,6 +2,10 @@
 
 ## Next
 
+- Implementado pipeline BLE assíncrono para periférico de teste com nome `CGMTEST*`.
+- Estados de procura, ligação, ligado e desligado disponíveis.
+- Nenhum UUID, chave ou leitura médica Libre foi adicionada.
+
 - Adicionados estados `A PROCURAR SENSOR` e `A AGUARDAR LEITURA`.
 - Adicionadas capacidades declarativas da fonte de dados.
 - Adicionado histórico circular limitado a 24 leituras fiáveis.

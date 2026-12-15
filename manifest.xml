@@ -7,7 +7,7 @@
         minApiLevel="3.1.0"
         name="@Strings.appName"
         type="datafield"
-        version="0.1.0">
+        version="0.2.0">
         <iq:products>
             <iq:product id="fenix6xpro"/>
         </iq:products>

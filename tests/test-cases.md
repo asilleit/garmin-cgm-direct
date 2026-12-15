@@ -19,3 +19,7 @@
 | TC-15 | Dado antigo > 15 min | Valor oculto como `--`, estado `DADOS ANTIGOS` e idade visível | Implementado |
 | TC-16 | Estado `A PROCURAR SENSOR` | Texto legível e sem valor fictício | Implementado |
 | TC-17 | Estado `A AGUARDAR LEITURA` | Texto legível e sem medição instantânea fictícia | Implementado |
+| TC-18 | Pipeline BLE API 3.1 | Compila, delegate registado e estados assíncronos disponíveis | Passou |
+| TC-19 | Periférico `CGMTEST*` | Ligação e reconexão no relógio físico | Hardware pendente |
+| TC-20 | Periférico sem dados | Estado `LIGADO` mas sem leitura nunca vira 0 | Implementar periférico pendente |
+| TC-21 | Libre 3 real | Sem API pública oficial/autorização demonstrada | Bloqueado |

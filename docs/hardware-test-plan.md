@@ -17,4 +17,12 @@
 6. Forçar timestamp futuro, duplicado, antigo e inválido.
 7. Executar sem telemóvel presente apenas depois de validar BLE direto.
 
+## Periférico BLE próprio
+
+Configure o periférico de teste com nome publicitário começando por `CGMTEST`.
+Ative `BLE teste` nas definições do Data Field. O campo deve mostrar
+`A PROCURAR SENSOR`, `A LIGAR`, `LIGADO` ou `DESLIGADO` conforme os callbacks.
+Este ensaio valida apenas o transporte BLE Garmin; não valida o protocolo de
+qualquer CGM real.
+
 Nenhum ensaio clínico ou terapêutico está definido neste plano.
