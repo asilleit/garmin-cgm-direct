@@ -1,0 +1,10 @@
+bin/
+tools/jdk-17/
+tools/developer_key
+*.key
+*.pem
+.env
+.env.*
+*.prg
+*.prg.debug.xml
+*.iq

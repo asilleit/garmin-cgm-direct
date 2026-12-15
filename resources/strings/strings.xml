@@ -1,0 +1,12 @@
+<strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <string id="appName">Garmin CGM Direct</string>
+    <string id="fieldLabel">GLICOSE DEMO</string>
+    <string id="noData">SEM DADOS</string>
+    <string id="oldData">DADOS ANTIGOS</string>
+    <string id="searching">A PROCURAR</string>
+    <string id="connecting">A LIGAR</string>
+    <string id="connected">LIGADO</string>
+    <string id="disconnected">DESLIGADO</string>
+    <string id="error">ERRO</string>
+</strings>

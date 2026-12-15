@@ -1,0 +1,21 @@
+# Casos de teste
+
+| ID | Caso | Resultado esperado | Estado |
+|---|---|---|---|
+| TC-01 | Compilar fenix6xpro | Build bem sucedido | Passou |
+| TC-02 | Dados demo válidos | Valor, unidade, tendência e idade visíveis com selo DEMO | Manual pendente |
+| TC-03 | Sem leitura | `SEM DADOS` e `SEM LEITURA`, nunca 0 | Manual pendente |
+| TC-04 | Timestamp futuro | Amostra rejeitada | Automação pendente |
+| TC-05 | Leitura com mais de 15 min | `DADOS ANTIGOS` sem aparência verde | Manual pendente |
+| TC-06 | 112 mg/dL | 112 mg/dL ou 6.2 mmol/L arredondado | Unitário pendente |
+| TC-07 | 180 mg/dL | 180 mg/dL ou 10.0 mmol/L | Unitário pendente |
+| TC-08 | 1/2/4/6 campos | Sem truncagem | Hardware pendente |
+| TC-09 | Ligação BLE real | Não testado | Bloqueado |
+| TC-10 | Consulta pontual sem telemóvel | Não testada | Bloqueado |
+| TC-11 | Reconexão após afastamento | Não testada | Bloqueado |
+| TC-12 | NFC por encosto | Não implementado | Fora do âmbito |
+| TC-13 | 112 mg/dL convertido | 6.2 mmol/L com uma casa decimal | Unitário pendente |
+| TC-14 | 180 mg/dL convertido | 10.0 mmol/L com uma casa decimal | Unitário pendente |
+| TC-15 | Dado antigo > 15 min | Valor oculto como `--`, estado `DADOS ANTIGOS` e idade visível | Implementado |
+| TC-16 | Estado `A PROCURAR SENSOR` | Texto legível e sem valor fictício | Implementado |
+| TC-17 | Estado `A AGUARDAR LEITURA` | Texto legível e sem medição instantânea fictícia | Implementado |
