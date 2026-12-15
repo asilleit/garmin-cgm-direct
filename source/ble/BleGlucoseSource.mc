@@ -19,7 +19,7 @@ class BleGlucoseSource {
     }
 
     function getReading() as GlucoseReading? {
-        return null;
+        return _manager.getReading();
     }
 
     function getCapabilities() as SourceCapabilities {

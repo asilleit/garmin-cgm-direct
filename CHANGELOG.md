@@ -21,3 +21,6 @@
 - Configuração persistente entre mg/dL e mmol/L.
 - Placeholder BLE sem UUIDs, bypass ou integração especulativa.
 - Compilação verificada no Connect IQ SDK.
+
+## Unreleased
+- BLE test pipeline: own test GATT profile, CCCD notifications, packet parser (uint16 mg/dL, trend, age). Compiles; not validated on hardware.
