@@ -23,6 +23,9 @@
 - Compilação verificada no Connect IQ SDK.
 
 ## Unreleased
+- 0.3.1: declare 13 fenix 6/7 products supported by Garmin's BLE API;
+  export the release package for all declared devices instead of a single target.
+- Physical layout and BLE validation remain pending on the additional devices.
 - Verified the author's claim of direct Libre 3 Plus support in Libre 3 Kerfstok;
   documented missing direct-edition source and unconfirmed fenix6xpro compatibility.
 - BLE test lifecycle: avoid restarting scans while connected/waiting, retry ended

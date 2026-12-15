@@ -27,3 +27,5 @@
 | TC-23 | Desativar fonte BLE de teste | Para scan, desemparelha dispositivo e apaga leitura em memória | Hardware pendente |
 | TC-24 | Scan termina sem sensor | Permite nova tentativa após 5 segundos | Hardware pendente |
 | TC-25 | Libre 3 Plus direto na nossa app | Requer adaptador específico; perfil SIG não basta | Bloqueado por implementação/documentação e hardware |
+| TC-26 | Pacote release 0.3.1 para 13 produtos fēnix 6/7 | Todos os targets compilam | Passou: 33/33 variantes SDK |
+| TC-27 | Programa para ecrã pequeno `fenix6spro` | Compila sem avisos | Passou; layout e BLE físicos pendentes |

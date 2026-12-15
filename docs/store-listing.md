@@ -26,8 +26,10 @@ fabricante. Não calcula insulina, dose, alimentação ou recomendações clíni
 
 ## Dispositivos
 
-Inicialmente apenas fēnix 6X Pro (`fenix6xpro`), até validação de outros
-modelos.
+O pacote 0.3.1 declara 13 produtos fēnix 6/7, incluindo variantes agrupadas
+pelo SDK. A exportação compilou 33 variantes. A loja apresenta a lista final;
+os testes físicos dos modelos adicionais estão pendentes. Isto não declara
+compatibilidade com CGM real.
 
 ## Privacidade
 
