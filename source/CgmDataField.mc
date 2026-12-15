@@ -13,9 +13,13 @@ class CgmDataField extends WatchUi.DataField {
     private var _history as GlucoseHistory;
     private var _ble as BleGlucoseSource;
     private var _bleState as Number;
+    private var _lastReading as GlucoseReading?;
+    private var _readingTimerSec as Number?;
 
     function initialize() {
         DataField.initialize();
+        _lastReading = null;
+        _readingTimerSec = null;
         _mock = new MockGlucoseSource();
         _reading = null;
         _history = new GlucoseHistory(24);
@@ -35,9 +39,16 @@ class CgmDataField extends WatchUi.DataField {
             _bleState = GlucoseState.DESLIGADO;
             _reading = _mock.getReading();
         }
-        if (_reading != null) {
-            _history.add(_reading);
+        var current = _reading;
+        if (current != null) {
+            _history.add(current);
+            // Activity elapsed time when a new BLE reading arrived.
+            if (current != _lastReading && "ble-cgm".equals(current.source)) {
+                var timer = info.timerTime;
+                _readingTimerSec = timer != null ? timer / 1000 : null;
+            }
         }
+        _lastReading = _reading;
         recordFitReading();
     }
 
@@ -84,7 +95,7 @@ class CgmDataField extends WatchUi.DataField {
                     trendText = "--";
                     ageText = "há " + formatAge(age);
                 } else {
-                    stateText = "DEMO / LIGADO";
+                    stateText = "ble-cgm".equals(reading.source) ? "LIGADO" : "DEMO / LIGADO";
                     stateColor = Graphics.COLOR_GREEN;
                     var useMmol = Storage.getValue("unit_mmol") as Boolean?;
                     if (useMmol != null && useMmol) {
@@ -94,6 +105,10 @@ class CgmDataField extends WatchUi.DataField {
                     }
                     trendText = GlucoseReading.trendSymbol(reading.trend);
                     ageText = "há " + formatAge(age);
+                    var timerSec = _readingTimerSec;
+                    if (timerSec != null) {
+                        ageText += " @" + (timerSec / 60) + ":" + (timerSec % 60).format("%02d");
+                    }
                 }
             }
         }
